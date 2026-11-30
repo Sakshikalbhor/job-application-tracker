@@ -56,5 +56,8 @@ public List<JobApplication> searchApplicationsByCompany(String companyName) {
 public List<JobApplication> getApplicationsSortedByDate() {
     return jobApplicationRepository.findAllByOrderByAppliedDateDesc();
 }
+public long getApplicationCountByStatus(String status) {
+    return jobApplicationRepository.countByStatus(status);
+}
 }
 

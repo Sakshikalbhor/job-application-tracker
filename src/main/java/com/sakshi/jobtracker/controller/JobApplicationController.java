@@ -65,4 +65,8 @@ public class JobApplicationController {
     public List<JobApplication> getApplicationsSortedByDate() {
         return jobApplicationService.getApplicationsSortedByDate();
     }
+    @GetMapping("/count/{status}")
+    public long getApplicationCountByStatus(@PathVariable String status) {
+        return jobApplicationService.getApplicationCountByStatus(status);
+    }
     }
