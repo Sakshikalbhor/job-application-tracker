@@ -53,5 +53,8 @@ public List<JobApplication> getApplicationsByStatus(String status) { return jobA
 public List<JobApplication> searchApplicationsByCompany(String companyName) {
     return jobApplicationRepository.findByCompanyNameContainingIgnoreCase(companyName);
 }
+public List<JobApplication> getApplicationsSortedByDate() {
+    return jobApplicationRepository.findAllByOrderByAppliedDateDesc();
+}
 }
 

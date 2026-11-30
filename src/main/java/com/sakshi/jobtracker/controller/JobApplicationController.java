@@ -61,4 +61,8 @@ public class JobApplicationController {
             @RequestParam String companyName) {
         return jobApplicationService.searchApplicationsByCompany(companyName);
     }
+    @GetMapping("/sorted")
+    public List<JobApplication> getApplicationsSortedByDate() {
+        return jobApplicationService.getApplicationsSortedByDate();
+    }
     }
