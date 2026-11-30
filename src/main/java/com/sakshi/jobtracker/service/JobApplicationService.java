@@ -5,7 +5,7 @@ import com.sakshi.jobtracker.repository.JobApplicationRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Optional; 
 
 @Service
 public class JobApplicationService {
@@ -46,4 +46,12 @@ public Optional<JobApplication> updateJobApplication(
 
                 return jobApplicationRepository.save(existingApplication);
             });
-}}
+}
+
+public List<JobApplication> getApplicationsByStatus(String status) { return jobApplicationRepository.findByStatus(status);
+}
+public List<JobApplication> searchApplicationsByCompany(String companyName) {
+    return jobApplicationRepository.findByCompanyNameContainingIgnoreCase(companyName);
+}
+}
+

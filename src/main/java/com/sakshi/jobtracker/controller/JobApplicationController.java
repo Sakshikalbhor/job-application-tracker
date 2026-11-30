@@ -52,4 +52,13 @@ public class JobApplicationController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
-}
+    @GetMapping("/status/{status}")
+    public List<JobApplication> getApplicationsByStatus(@PathVariable String status) {
+        return jobApplicationService.getApplicationsByStatus(status);
+    }
+    @GetMapping("/search")
+    public List<JobApplication> searchApplicationsByCompany(
+            @RequestParam String companyName) {
+        return jobApplicationService.searchApplicationsByCompany(companyName);
+    }
+    }
