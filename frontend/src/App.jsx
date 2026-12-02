@@ -8,6 +8,7 @@ function App() {
   const [jobTitle, setJobTitle] = useState("");
   const [appliedDate, setAppliedDate] = useState("");
   const [status, setStatus] = useState("APPLIED");
+  const [interviewNotes, setInterviewNotes] = useState("");
   const [applications, setApplications] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
@@ -32,6 +33,7 @@ function App() {
       jobTitle,
       appliedDate,
       status,
+      interviewNotes,
     };
 
     try {
@@ -54,6 +56,7 @@ function App() {
       setJobTitle("");
       setAppliedDate("");
       setStatus("APPLIED");
+      setInterviewNotes("");
     } catch (error) {
       alert("Could not save the application. Check that Spring Boot is running.");
       console.error(error);
@@ -198,6 +201,13 @@ const offerCount = applications.filter((application) => application.status === "
           <option value="REJECTED">Rejected</option>
           <option value="OFFER">Offer</option>
         </select>
+        {status === "INTERVIEW" && (
+  <textarea
+    placeholder="Interview notes"
+    value={interviewNotes}
+    onChange={(event) => setInterviewNotes(event.target.value)}
+  />
+)}
         <select
   value={sortOrder}
   onChange={(event) => setSortOrder(event.target.value)}
@@ -247,6 +257,9 @@ const offerCount = applications.filter((application) => application.status === "
             <li key={application.id}>
   {application.companyName} — {application.jobTitle} —{" "}
   {application.appliedDate} — {application.status}
+  {application.status === "INTERVIEW" && application.interviewNotes && (
+  <span> — Interview notes: {application.interviewNotes}</span>
+)}
 
   <button
   type="button"

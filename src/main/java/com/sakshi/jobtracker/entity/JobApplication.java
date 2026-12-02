@@ -52,6 +52,14 @@ public class JobApplication {
 	public String getDescription() {
 		return description;
 	}
+	public String getInterviewNotes() {
+	    return interviewNotes;
+	}
+
+	public void setInterviewNotes(String interviewNotes) {
+	    this.interviewNotes = interviewNotes;
+	}
+	
 	public void setDescription(String description) {
 		this.description = description;
 	}
@@ -68,6 +76,7 @@ public class JobApplication {
 	    private LocalDate appliedDate;
 	    private String status;
 	    private String description;
+	    private String interviewNotes;
 	
 	
 	
