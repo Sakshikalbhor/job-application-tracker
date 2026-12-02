@@ -1,8 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
 #root {
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 24px;
-  font-family: Arial, sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 h1 {
@@ -82,4 +87,65 @@ button:hover {
   .summary-cards {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+.analytics-section {
+  background: #fff8ef;
+  border: 1px solid #ead8c3;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.analytics-section h2 {
+  margin-top: 0;
+  color: #7b8451;
+}
+
+.chart-container {
+  width: 100%;
+  max-width: 420px;
+  height: 280px;
+  margin: 0 auto;
+}
+.career-insight {
+  background: #f3eadb;
+  border: 1px solid #d8c8ae;
+  border-left: 3px solid #4f5833;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 18px;
+  box-shadow: 0 3px 8px rgba(45, 55, 30, 0.08);
+}
+
+.career-insight h3 {
+  color: #3f4828;
+  margin: 0 0 8px;
+}
+
+.career-insight p {
+  color: #45483b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.career-insight h3 {
+  color: #7b8451;
+  margin: 0 0 8px;
+}
+
+.career-insight p {
+  margin: 0;
+  line-height: 1.5;
+}
+.next-step {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d8c8ae;
+  color: #3f4828;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.next-step strong {
+  color: #30391f;
 }

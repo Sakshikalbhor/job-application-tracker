@@ -1,6 +1,14 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import "./App.css";
+import {
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+} from "recharts";
 
 
 function App() {
@@ -142,6 +150,14 @@ const appliedCount = applications.filter((application) => application.status ===
 const interviewCount = applications.filter((application) => application.status === "INTERVIEW").length;
 const rejectedCount = applications.filter((application) => application.status === "REJECTED").length;
 const offerCount = applications.filter((application) => application.status === "OFFER").length;
+const chartData = [
+  { name: "Applied", value: appliedCount },
+  { name: "Interview", value: interviewCount },
+  { name: "Rejected", value: rejectedCount },
+  { name: "Offer", value: offerCount },
+];
+
+const chartColors = ["#7b8451", "#c99a5b", "#b96b5b", "#8b9a7a"];
   return (
     <div>
       <h1>Job Application Tracker</h1>
@@ -171,6 +187,55 @@ const offerCount = applications.filter((application) => application.status === "
     <h3>Offers</h3>
     <p>{offerCount}</p>
   </div>
+</div>
+<div className="analytics-section">
+  <h2>Application Overview</h2>
+
+  <div className="chart-container">
+    <ResponsiveContainer width="100%" height={280}>
+      <PieChart>
+        <Pie
+          data={chartData}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          innerRadius={65}
+          outerRadius={100}
+          paddingAngle={4}
+        >
+          {chartData.map((entry, index) => (
+            <Cell key={entry.name} fill={chartColors[index]} />
+          ))}
+        </Pie>
+        <Tooltip />
+        <Legend />
+      </PieChart>
+    </ResponsiveContainer>
+  </div>
+  <div className="career-insight">
+  <h3>Career Insight</h3>
+  {interviewCount > 0 ? (
+    <p>
+      You have {interviewCount} interview{interviewCount > 1 ? "s" : ""} in progress.
+      Keep preparing and follow up with recruiters!
+    </p>
+  ) : (
+    <p>
+      Keep applying consistently—your next interview could be just around the corner.
+    </p>
+  )}
+  <div className="next-step">
+  <strong>Next step:</strong>{" "}
+  {interviewCount > 0
+    ? "Prepare for your upcoming interviews and follow up with recruiters."
+  : offerCount > 0
+  ? "Review your offer details and decide on your next move."
+  : appliedCount > 0
+  ? "Keep applying and check in on the applications you’ve already sent."
+  : "Add your first application to start tracking your progress."}
+</div>
+</div>
 </div>
       <h2>Add a Job Application</h2>
 
