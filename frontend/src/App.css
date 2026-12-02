@@ -47,3 +47,28 @@ button {
 button:hover {
   background-color: #656d42;
 }
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.summary-card {
+  background: #fde2c2;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.summary-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #7b8451;
+}
