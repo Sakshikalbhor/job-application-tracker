@@ -94,6 +94,11 @@ function App() {
     application.status
   );
   if (status === null) return;
+  const interviewNotes = prompt(
+  "Interview notes:",
+  application.interviewNotes || ""
+);
+if (interviewNotes === null) return;
 
   const updatedApplication = {
     ...application,
@@ -101,6 +106,7 @@ function App() {
     jobTitle,
     appliedDate,
     status: status.toUpperCase(),
+    interviewNotes,
   };
 
   try {
