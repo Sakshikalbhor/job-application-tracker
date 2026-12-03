@@ -22,7 +22,7 @@ function App() {
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [sortOrder, setSortOrder] = useState("NEWEST");
   useEffect(() => {
-  fetch("http://localhost:8080/api/applications")
+  fetch(`${import.meta.env.VITE_API_BASE_URL}`)
     .then((response) => {
       if (!response.ok) {
         throw new Error("Could not load applications");
@@ -72,7 +72,7 @@ function App() {
   }
    async function handleDelete(id) {
   try {
-    const response = await fetch(`http://localhost:8080/api/applications/${id}`, {
+    const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/${id}`, {
       method: "DELETE",
     });
 
@@ -119,7 +119,7 @@ if (interviewNotes === null) return;
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/applications/${application.id}`,
+      `${import.meta.env.VITE_API_BASE_URL}/${application.id}`,
       {
         method: "PUT",
         headers: {
