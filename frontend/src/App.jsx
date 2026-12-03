@@ -159,7 +159,12 @@ const chartData = [
 
 const chartColors = ["#7b8451", "#c99a5b", "#b96b5b", "#8b9a7a"];
   return (
-    <div>
+    <div className="app-container">
+      <div className="decorative-dots">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
       <h1>Job Application Tracker</h1>
       <p>Track your job applications in one place.</p>
 <div className="summary-cards">
@@ -311,7 +316,7 @@ const chartColors = ["#7b8451", "#c99a5b", "#b96b5b", "#8b9a7a"];
       {applications.length === 0 ? (
         <p>No applications added yet.</p>
       ) : (
-        <ul>
+        <ul className="applications-list">
           {applications
   .filter((application) =>
     application.companyName.toLowerCase().includes(searchTerm.toLowerCase())
@@ -325,13 +330,13 @@ const chartColors = ["#7b8451", "#c99a5b", "#b96b5b", "#8b9a7a"];
     : new Date(a.appliedDate) - new Date(b.appliedDate)
 )
   .map((application) => (
-            <li key={application.id}>
+            <li className="application-card" key={application.id}>
   {application.companyName} — {application.jobTitle} —{" "}
   {application.appliedDate} — {application.status}
   {application.status === "INTERVIEW" && application.interviewNotes && (
   <span> — Interview notes: {application.interviewNotes}</span>
 )}
-
+  <div className="application-action">
   <button
   type="button"
   onClick={() => handleEdit(application)}
@@ -345,6 +350,7 @@ const chartColors = ["#7b8451", "#c99a5b", "#b96b5b", "#8b9a7a"];
 >
   Delete
 </button>
+</div>
 </li>
           ))}
         </ul>
