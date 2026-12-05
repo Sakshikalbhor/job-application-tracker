@@ -318,3 +318,140 @@ button:hover {
     transform: translateY(-18px);
   }
 }
+
+/* RESPONSIVE UI UPGRADE */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: 1100px;
+  width: 100%;
+  padding: 32px 20px;
+}
+
+.app-container {
+  width: 100%;
+  min-width: 0;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+form input,
+form select,
+form textarea,
+form button {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-container > input,
+.app-container > select {
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 4px;
+}
+
+@media (max-width: 600px) {
+  #root {
+    padding: 12px;
+  }
+
+  .app-container {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+    text-align: center;
+  }
+
+  .app-container > p {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 14px 8px;
+  }
+
+  .summary-card h3 {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .summary-card p {
+    font-size: 21px;
+  }
+
+  .analytics-section {
+    padding: 14px;
+  }
+
+  .chart-container {
+    height: 230px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  form input,
+  form select,
+  form textarea,
+  form button {
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  .app-container > input,
+  .app-container > select {
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  .applications-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .application-card {
+    overflow-wrap: anywhere;
+  }
+
+  .application-action {
+    display: flex;
+    gap: 10px;
+  }
+
+  .application-action button {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+  }
+}
