@@ -372,6 +372,30 @@ form button {
 @media (max-width: 600px) {
   #root {
     padding: 12px;
+      /* Fix mobile input and dropdown colours */
+
+  form input,
+  form select,
+  form textarea,
+  .app-container > input,
+  .app-container > select {
+    background-color: #fffdf7 !important;
+    color: #29251e !important;
+    border: 1px solid #d8cfbd;
+    color-scheme: light;
+  }
+
+  form input::placeholder,
+  .app-container > input::placeholder {
+    color: #77736b !important;
+    opacity: 1;
+  }
+
+  form select option,
+  .app-container > select option {
+    background-color: #fffdf7;
+    color: #29251e;
+  }
   }
 
   .app-container {
@@ -412,7 +436,8 @@ form button {
   }
 
   .chart-container {
-    height: 230px;
+    height: 340px;
+    width: 100%;
   }
 
   form {
