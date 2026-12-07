@@ -396,6 +396,19 @@ form button {
     background-color: #fffdf7;
     color: #29251e;
   }
+  /* Make mobile calendar icon visible */
+
+input[type="date"] {
+  color-scheme: light;
+  background-color: #fffdf7 !important;
+  color: #29251e !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+  filter: none;
+}
   }
 
   .app-container {
